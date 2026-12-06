@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSTA PUBLIC ANALYZER</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;margin:0}
+header{background:#190707;color:red;text-align:center;padding:25px}
+main{max-width:600px;margin:auto;padding:20px}
+.panel{background:#171717;border:1px solid #8b2020;border-radius:10px;padding:18px;margin:18px 0}
+input{width:95%;padding:13px;margin:8px 0;background:#080808;color:white;border:1px solid red;border-radius:5px}
+button{width:100%;padding:14px;background:#a00000;color:white;border:0;border-radius:6px;margin-top:10px;font-weight:bold}
+#result{white-space:pre-wrap;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<h1>INSTA PUBLIC ANALYZER</h1>
+<p>Nyilvános profiladatok elemzése</p>
+</header>
+<main>
+<div class="panel">
+<h3>Instagram keresés</h3>
+<input id="username" placeholder="Instagram felhasználónév">
+<button onclick="searchProfile()">PROFIL MEGNYITÁSA</button>
+</div>
+
+<div class="panel">
+<h3>Profiladatok</h3>
+<input id="name" placeholder="Nyilvános profilnév">
+<input id="bio" placeholder="Bemutatkozás">
+<input id="website" placeholder="Nyilvános weboldal">
+<button onclick="createReport()">JELENTÉS KÉSZÍTÉSE</button>
+</div>
+
+<div class="panel">
+<h3>Jelentés</h3>
+<div id="result">Még nincs jelentés.</div>
+<button onclick="downloadReport()">TXT LETÖLTÉSE</button>
+</div>
+</main>
+
+<script>
+let report="";
+
+function searchProfile(){
+let user=document.getElementById("username").value.trim().replace(/^@/,"");
+if(!/^[a-zA-Z0-9._]{1,30}$/.test(user)){
+alert("Érvénytelen felhasználónév!");
+return;
+}
+window.open("https://www.instagram.com/"+encodeURIComponent(user)+"/","_blank");
+}
+
+function createReport(){
+let user=document.getElementById("username").value.trim().replace(/^@/,"");
+if(!user){
+alert("Írd be a felhasználónevet!");
+return;
+}
+let name=document.getElementById("name").value;
+let bio=document.getElementById("bio").value;
+let website=document.getElementById("website").value;
+
+report="INSTAGRAM JELENTÉS\n\n"+
+"Felhasználónév: "+user+"\n"+
+"Profilnév: "+(name||"Nincs megadva")+"\n"+
+"Bemutatkozás: "+(bio||"Nincs megadva")+"\n"+
+"Weboldal: "+(website||"Nincs megadva")+"\n"+
+"Profil: https://www.instagram.com/"+user+"/\n";
+
+document.getElementById("result").textContent=report;
+}
+
+function downloadReport(){
+if(!report){
+alert("Először készíts jelentést!");
+return;
+}
+let blob=new Blob([report],{type:"text/plain;charset=utf-8"});
+let link=document.createElement("a");
+link.href=URL.createObjectURL(blob);
+link.download="jelentes.txt";
+link.click();
+URL.revokeObjectURL(link.href);
+}
+</script>
+</body>
+</html>
